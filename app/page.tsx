@@ -1,37 +1,120 @@
-export default function Page() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-black px-6 text-neutral-400">
-      <div className="flex w-full max-w-md flex-col items-start gap-8">
-        <svg
-          fill="currentColor"
-          viewBox="0 0 147 70"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-          className="size-10 text-white"
-        >
-          <path d="M56 50.2031V14H70V60.1562C70 65.5928 65.5928 70 60.1562 70C57.5605 70 54.9982 68.9992 53.1562 67.1573L0 14H19.7969L56 50.2031Z" />
-          <path d="M147 56H133V23.9531L100.953 56H133V70H96.6875C85.8144 70 77 61.1856 77 50.3125V14H91V46.1562L123.156 14H91V0H127.312C138.186 0 147 8.81439 147 19.6875V56Z" />
-        </svg>
+'use client'
 
-        <div className="space-y-3">
-          <h1 className="text-balance text-2xl font-semibold tracking-tight text-white">
-            To get started, describe what you want to build.
-          </h1>
-          <p className="text-pretty text-sm leading-relaxed text-neutral-500">
-            This is the default page for a fresh v0 project. Open the prompt and
-            tell v0 what to create, or browse the{' '}
-            <a
-              href="https://v0.app/templates"
-              target="_blank"
-              rel="noreferrer"
-              className="text-neutral-300 underline underline-offset-4 hover:text-white"
-            >
-              Community
-            </a>{' '}
-            for inspiration.
-          </p>
+import { useState } from 'react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { ProjectForm } from '@/components/project-form'
+import { 
+  Building2, 
+  Plus, 
+  ClipboardList, 
+  Camera, 
+  FileText,
+  ArrowRight,
+  HardHat
+} from 'lucide-react'
+
+export default function HomePage() {
+  const [showCreate, setShowCreate] = useState(false)
+
+  const features = [
+    {
+      icon: Building2,
+      title: 'Gestion de Projets',
+      description: 'Organisez vos chantiers par projet avec toutes les informations clés.',
+    },
+    {
+      icon: ClipboardList,
+      title: 'Suivi des Observations',
+      description: 'Documentez les défauts, incidents et points de contrôle.',
+    },
+    {
+      icon: Camera,
+      title: 'Photos Avant/Après',
+      description: 'Capturez et comparez les états avant et après intervention.',
+    },
+    {
+      icon: FileText,
+      title: 'Rapports PDF',
+      description: 'Générez des rapports professionnels pour vos clients.',
+    },
+  ]
+
+  return (
+    <div className="max-w-5xl mx-auto">
+      {/* Hero Section */}
+      <section className="py-12 text-center">
+        <div className="flex justify-center mb-6">
+          <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center">
+            <HardHat className="h-10 w-10 text-primary" />
+          </div>
         </div>
-      </div>
-    </main>
+        <h1 className="text-4xl font-bold tracking-tight mb-4 text-balance">
+          Suivi de Chantier
+        </h1>
+        <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty">
+          Gérez vos projets de construction, suivez les observations et générez 
+          des rapports professionnels en toute simplicité.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button size="lg" onClick={() => setShowCreate(true)}>
+            <Plus className="mr-2 h-5 w-5" />
+            Nouveau projet
+          </Button>
+          <Link href="/projects">
+            <Button size="lg" variant="outline">
+              Voir les projets
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="py-12">
+        <h2 className="text-2xl font-semibold text-center mb-8">Fonctionnalités</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {features.map((feature) => {
+            const Icon = feature.icon
+            return (
+              <Card key={feature.title}>
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                      <Icon className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-1">{feature.title}</h3>
+                      <p className="text-sm text-muted-foreground">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* Quick Start */}
+      <section className="py-12">
+        <Card className="bg-primary/5 border-primary/20">
+          <CardContent className="p-8 text-center">
+            <h2 className="text-2xl font-semibold mb-4">Prêt à commencer ?</h2>
+            <p className="text-muted-foreground mb-6">
+              Créez votre premier projet et commencez à suivre vos chantiers dès maintenant.
+            </p>
+            <Button size="lg" onClick={() => setShowCreate(true)}>
+              <Plus className="mr-2 h-5 w-5" />
+              Créer un projet
+            </Button>
+          </CardContent>
+        </Card>
+      </section>
+
+      <ProjectForm open={showCreate} onOpenChange={setShowCreate} />
+    </div>
   )
 }
